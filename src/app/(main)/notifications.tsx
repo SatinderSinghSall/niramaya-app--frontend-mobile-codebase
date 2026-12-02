@@ -31,6 +31,8 @@ import {
 
 import { Notification, NotificationType } from "../../types/notification";
 
+import NotificationDetailModal from "../../components/notifications/NotificationDetailModal";
+
 const PAGE_SIZE = 10;
 
 type ReadFilter = "all" | "unread";
@@ -259,6 +261,9 @@ export default function NotificationsScreen() {
 
   const [managementLoading, setManagementLoading] = useState(false);
 
+  const [selectedNotification, setSelectedNotification] =
+    useState<Notification | null>(null);
+
   const setProcessing = (id: string, processing: boolean) => {
     setProcessingIds((previous) => {
       const next = new Set(previous);
@@ -404,38 +409,50 @@ export default function NotificationsScreen() {
     setTotalNotifications(result.pagination.total);
   };
 
-  const handleNotificationPress = async (notification: Notification) => {
-    if (processingIds.has(notification._id)) {
-      return;
-    }
+  const handleNotificationPress = (notification: Notification) => {
+    setSelectedNotification(notification);
+  };
 
+  const handleMarkSelectedAsRead = useCallback(
+    async (id: string) => {
+      // Avoid duplicate requests if the notification is already read.
+      const current = notifications.find((item) => item._id === id);
+
+      if (!current || current.isRead) return;
+
+      await markNotificationAsRead(id);
+
+      setNotifications((previous) =>
+        previous.map((item) =>
+          item._id === id
+            ? {
+                ...item,
+                isRead: true,
+                readAt: new Date().toISOString(),
+              }
+            : item,
+        ),
+      );
+
+      setSelectedNotification((previous) =>
+        previous?._id === id
+          ? {
+              ...previous,
+              isRead: true,
+              readAt: new Date().toISOString(),
+            }
+          : previous,
+      );
+
+      setUnreadCount((previous) => Math.max(previous - 1, 0));
+    },
+    [notifications],
+  );
+
+  const handleOpenNotificationAction = (notification: Notification) => {
     const route = resolveNotificationRoute(notification);
 
-    if (!notification.isRead) {
-      try {
-        setProcessing(notification._id, true);
-
-        await markNotificationAsRead(notification._id);
-
-        setNotifications((previous) =>
-          previous.map((item) =>
-            item._id === notification._id
-              ? {
-                  ...item,
-                  isRead: true,
-                  readAt: new Date().toISOString(),
-                }
-              : item,
-          ),
-        );
-
-        setUnreadCount((previous) => Math.max(previous - 1, 0));
-      } catch (err) {
-        console.error("Failed to mark notification as read:", err);
-      } finally {
-        setProcessing(notification._id, false);
-      }
-    }
+    setSelectedNotification(null);
 
     if (route) {
       router.push(route as any);
@@ -1137,6 +1154,14 @@ export default function NotificationsScreen() {
             </>
           )}
         </ScrollView>
+
+        <NotificationDetailModal
+          visible={!!selectedNotification}
+          notification={selectedNotification}
+          onClose={() => setSelectedNotification(null)}
+          onMarkAsRead={handleMarkSelectedAsRead}
+          onOpenAction={handleOpenNotificationAction}
+        />
       </View>
     </SafeAreaView>
   );

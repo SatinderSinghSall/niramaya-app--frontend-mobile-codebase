@@ -34,7 +34,7 @@ export default function ConsultationCTA({
       accessibilityRole="button"
       accessibilityLabel="Talk to an Ayurvedic Consultant"
       accessibilityHint="Opens the Ayurvedic consultation booking screen"
-      className={`mt-6 overflow-hidden rounded-[26px] border ${
+      className={`mt-6 w-full overflow-hidden rounded-[26px] border ${
         compact ? "p-4" : "p-[18px]"
       }`}
       style={({ pressed }) => ({
@@ -50,25 +50,27 @@ export default function ConsultationCTA({
       })}
     >
       {/* PREMIUM TOP LABEL */}
-      <View className="mb-3 flex-row items-center">
-        <View
-          className="mr-2 h-[3px] w-5 rounded-full"
-          style={{ backgroundColor: COLORS.accent }}
-        />
+      <View className="mb-3 flex-row flex-wrap items-center justify-between gap-y-2">
+        <View className="mr-2 flex-row items-center">
+          <View
+            className="mr-2 h-[3px] w-5 rounded-full"
+            style={{ backgroundColor: COLORS.accent }}
+          />
 
-        <Text
-          className="text-[9px] font-bold tracking-[1.5px]"
-          style={{ color: COLORS.primary }}
-        >
-          PERSONALISED AYURVEDIC CARE
-        </Text>
+          <Text
+            className="text-[9px] font-bold tracking-[1.5px]"
+            style={{ color: COLORS.primary }}
+          >
+            PERSONALISED AYURVEDIC CARE
+          </Text>
+        </View>
 
         <View
-          className="ml-auto flex-row items-center rounded-full px-2 py-1"
+          className="flex-row items-center rounded-full px-2 py-1"
           style={{ backgroundColor: COLORS.primarySoft }}
         >
           <Text
-            className="ml-1 text-[8px] font-semibold"
+            className="text-[8px] font-semibold"
             style={{ color: COLORS.primary }}
           >
             EXPERT GUIDANCE
@@ -80,7 +82,7 @@ export default function ConsultationCTA({
       <View className="flex-row items-center">
         {/* CONSULTANT ICON */}
         <View
-          className={`items-center justify-center rounded-[18px] ${
+          className={`shrink-0 items-center justify-center rounded-[18px] ${
             compact ? "h-12 w-12" : "h-[54px] w-[54px]"
           }`}
           style={{
@@ -94,6 +96,7 @@ export default function ConsultationCTA({
             size={compact ? 21 : 24}
             color={COLORS.primary}
           />
+
           <View
             className="absolute bottom-[-3px] right-[-3px] h-[13px] w-[13px] items-center justify-center rounded-full"
             style={{
@@ -107,19 +110,20 @@ export default function ConsultationCTA({
         </View>
 
         {/* TITLE AND DESCRIPTION */}
-        <View className="ml-3.5 flex-1 pr-2">
+        <View className="ml-3.5 mr-2 flex-1">
           <Text
-            numberOfLines={2}
             className={`font-bold tracking-[-0.35px] ${
               compact ? "text-[13px]" : "text-[15px]"
             }`}
-            style={{ color: COLORS.text }}
+            style={{
+              color: COLORS.text,
+              lineHeight: compact ? 19 : 21,
+            }}
           >
             Talk to an Ayurvedic Consultant
           </Text>
 
           <Text
-            numberOfLines={2}
             className="mt-1 text-[10px] leading-[16px]"
             style={{ color: COLORS.textSecondary }}
           >
@@ -129,7 +133,7 @@ export default function ConsultationCTA({
 
         {/* ARROW ACTION */}
         <View
-          className={`items-center justify-center rounded-full ${
+          className={`shrink-0 items-center justify-center rounded-full ${
             compact ? "h-9 w-9" : "h-10 w-10"
           }`}
           style={{ backgroundColor: COLORS.primary }}
@@ -148,12 +152,12 @@ export default function ConsultationCTA({
         style={{ backgroundColor: COLORS.divider }}
       />
 
-      {/* SERVICE OPTIONS */}
-      <View className="flex-row items-center">
+      {/* RESPONSIVE SERVICE OPTIONS */}
+      <View className="flex-row flex-wrap items-center">
         {/* ONLINE */}
-        <View className="flex-row items-center">
+        <View className="mb-2 mr-4 flex-row items-center">
           <View
-            className="h-7 w-7 items-center justify-center rounded-full"
+            className="h-7 w-7 shrink-0 items-center justify-center rounded-full"
             style={{ backgroundColor: COLORS.primarySoft }}
           >
             <Ionicons
@@ -173,14 +177,14 @@ export default function ConsultationCTA({
 
         {/* SEPARATOR */}
         <View
-          className="mx-3 h-4 w-px"
+          className="mb-2 mr-4 h-4 w-px"
           style={{ backgroundColor: COLORS.border }}
         />
 
         {/* IN-PERSON */}
-        <View className="flex-row items-center">
+        <View className="mb-2 mr-4 flex-row items-center">
           <View
-            className="h-7 w-7 items-center justify-center rounded-full"
+            className="h-7 w-7 shrink-0 items-center justify-center rounded-full"
             style={{ backgroundColor: COLORS.primarySoft }}
           >
             <Ionicons
@@ -199,14 +203,13 @@ export default function ConsultationCTA({
         </View>
 
         {/* PERSONAL CARE INDICATOR */}
-        <View className="ml-auto flex-row items-center">
+        <View className="mb-2 ml-auto flex-row items-center">
           <View
-            className="mr-1.5 h-[7px] w-[7px] rounded-full"
+            className="mr-1.5 h-[7px] w-[7px] shrink-0 rounded-full"
             style={{ backgroundColor: "#79A47D" }}
           />
 
           <Text
-            numberOfLines={1}
             className="text-[9px] font-medium"
             style={{ color: COLORS.muted }}
           >

@@ -19,6 +19,8 @@ import { router, useFocusEffect } from "expo-router";
 
 import { Ionicons } from "@expo/vector-icons";
 
+import { useWindowDimensions } from "react-native";
+
 import useToast from "@/components/toast/useToast";
 
 import { API_BASE_URL } from "@/services/api";
@@ -880,10 +882,19 @@ function ExploreSkeleton() {
 }
 
 function ProgressExploreCard() {
+  const { width } = useWindowDimensions();
+
+  const isSmallPhone = width < 360;
+  const isTablet = width >= 600;
+
+  const padding = isSmallPhone ? 16 : isTablet ? 24 : 20;
+  const headingSize = isSmallPhone ? 18 : isTablet ? 23 : 20;
+
   return (
     <View
       style={{
         marginTop: 32,
+        width: "100%",
         overflow: "hidden",
         borderRadius: 24,
         backgroundColor: COLORS.darkGreen,
@@ -891,6 +902,7 @@ function ProgressExploreCard() {
     >
       {/* Decorative shapes */}
       <View
+        pointerEvents="none"
         style={{
           position: "absolute",
           width: 130,
@@ -903,6 +915,7 @@ function ProgressExploreCard() {
       />
 
       <View
+        pointerEvents="none"
         style={{
           position: "absolute",
           width: 90,
@@ -916,7 +929,7 @@ function ProgressExploreCard() {
 
       <View
         style={{
-          padding: 20,
+          padding,
         }}
       >
         {/* Top row */}
@@ -926,10 +939,12 @@ function ProgressExploreCard() {
             alignItems: "flex-start",
           }}
         >
+          {/* Icon */}
           <View
             style={{
               width: 42,
               height: 42,
+              flexShrink: 0,
               borderRadius: 14,
               alignItems: "center",
               justifyContent: "center",
@@ -939,11 +954,13 @@ function ProgressExploreCard() {
             <Ionicons name="analytics-outline" size={21} color="#DCE9DD" />
           </View>
 
+          {/* Heading */}
           <View
             style={{
               flex: 1,
+              minWidth: 0,
               marginLeft: 12,
-              paddingRight: 8,
+              paddingRight: 4,
             }}
           >
             <Text
@@ -951,7 +968,7 @@ function ProgressExploreCard() {
                 color: "#BFD1C0",
                 fontSize: 9,
                 fontWeight: "700",
-                letterSpacing: 1.4,
+                letterSpacing: 1.2,
               }}
             >
               YOUR WELLNESS JOURNEY
@@ -962,8 +979,8 @@ function ProgressExploreCard() {
                 marginTop: 5,
                 color: "#FFFFFF",
                 fontFamily: "serif",
-                fontSize: 20,
-                lineHeight: 25,
+                fontSize: headingSize,
+                lineHeight: headingSize + 5,
                 fontWeight: "700",
               }}
             >
@@ -976,10 +993,10 @@ function ProgressExploreCard() {
         <Text
           style={{
             marginTop: 14,
-            maxWidth: 290,
+            maxWidth: isTablet ? 400 : 310,
             color: "#D5E0D5",
             fontSize: 11,
-            lineHeight: 17,
+            lineHeight: 18,
           }}
         >
           Track your mood, sleep, energy, movement and daily habits in one quiet
@@ -991,14 +1008,20 @@ function ProgressExploreCard() {
           style={{
             marginTop: 17,
             flexDirection: "row",
+            flexWrap: "wrap",
             alignItems: "center",
             justifyContent: "space-between",
+            rowGap: 12,
           }}
         >
+          {/* Supporting message */}
           <View
             style={{
               flexDirection: "row",
               alignItems: "center",
+              flex: 1,
+              minWidth: 130,
+              marginRight: 8,
             }}
           >
             <Ionicons name="leaf-outline" size={13} color="#A8C6AC" />
@@ -1006,22 +1029,30 @@ function ProgressExploreCard() {
             <Text
               style={{
                 marginLeft: 6,
+                flex: 1,
                 color: "#BFD1C0",
                 fontSize: 9,
+                lineHeight: 14,
               }}
             >
               Small steps, meaningful patterns
             </Text>
           </View>
 
+          {/* View progress button */}
           <TouchableOpacity
             activeOpacity={0.85}
             onPress={() => router.push("/(main)/progress")}
+            accessibilityRole="button"
+            accessibilityLabel="View your progress"
             style={{
               flexDirection: "row",
+              flexShrink: 0,
               alignItems: "center",
+              justifyContent: "center",
               paddingHorizontal: 13,
-              paddingVertical: 9,
+              paddingVertical: 10,
+              minHeight: 40,
               borderRadius: 12,
               backgroundColor: "#FFFFFF",
             }}

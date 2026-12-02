@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, Pressable } from "react-native";
+import { View, Text, Pressable, useWindowDimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 
@@ -11,15 +11,39 @@ const COLORS = {
   secondary: "#E8EFE8",
   muted: "#D0DDD1",
   gold: "#D2B477",
-  chip: "rgba(255,255,255,0.14)",
-  chipBorder: "rgba(255,255,255,0.22)",
-  divider: "rgba(255,255,255,0.22)",
+  chip: "rgba(255,255,255,0.13)",
+  chipBorder: "rgba(255,255,255,0.20)",
+  divider: "rgba(255,255,255,0.18)",
 };
 
+const CATEGORIES = [
+  {
+    icon: "person-outline" as const,
+    label: "Personal details",
+  },
+  {
+    icon: "fitness-outline" as const,
+    label: "Health",
+  },
+  {
+    icon: "leaf-outline" as const,
+    label: "Lifestyle",
+  },
+];
+
 export default function HealthProfileCTA() {
+  const { width } = useWindowDimensions();
+
+  const isCompact = width < 360;
+  const isTablet = width >= 600;
+
   const handlePress = () => {
     router.push("/(main)/health-profile" as any);
   };
+
+  const iconSize = isCompact ? 52 : isTablet ? 66 : 60;
+  const headingSize = isCompact ? 16 : isTablet ? 21 : 19;
+  const descriptionSize = isCompact ? 10 : 11;
 
   return (
     <Pressable
@@ -27,20 +51,23 @@ export default function HealthProfileCTA() {
       accessibilityRole="button"
       accessibilityLabel="View your health profile"
       accessibilityHint="Opens your personal health profile"
-      className="mb-5 mt-4 overflow-hidden rounded-[25px]"
+      className="mb-5 mt-4 w-full overflow-hidden rounded-[26px]"
       style={({ pressed }) => ({
         transform: [{ scale: pressed ? 0.99 : 1 }],
         shadowColor: "#263D2C",
         shadowOffset: { width: 0, height: 5 },
-        shadowOpacity: 0.16,
-        shadowRadius: 12,
+        shadowOpacity: pressed ? 0.1 : 0.17,
+        shadowRadius: 13,
         elevation: 4,
       })}
     >
-      {/* MAIN CARD BACKGROUND */}
       <View
-        className="overflow-hidden rounded-[25px]"
-        style={{ backgroundColor: COLORS.primary }}
+        className="overflow-hidden rounded-[26px]"
+        style={{
+          backgroundColor: COLORS.primary,
+          borderWidth: 1,
+          borderColor: "rgba(255,255,255,0.12)",
+        }}
       >
         {/* TOP ACCENT */}
         <View className="h-[3px] flex-row">
@@ -48,42 +75,44 @@ export default function HealthProfileCTA() {
           <View className="w-12" style={{ backgroundColor: COLORS.deeper }} />
         </View>
 
-        {/* DECORATIVE CIRCLES */}
+        {/* DECORATIVE BACKGROUND */}
         <View
           pointerEvents="none"
-          className="absolute right-[-45px] top-[65px] h-[150px] w-[150px] rounded-full"
-          style={{
-            borderWidth: 1,
-            borderColor: "rgba(255,255,255,0.08)",
-          }}
-        />
-
-        <View
-          pointerEvents="none"
-          className="absolute right-[-18px] top-[90px] h-[95px] w-[95px] rounded-full"
+          className="absolute -right-14 top-20 h-44 w-44 rounded-full"
           style={{
             borderWidth: 1,
             borderColor: "rgba(255,255,255,0.07)",
           }}
         />
 
-        <View className="p-[17px]">
-          {/* EYEBROW */}
-          <View className="mb-4 flex-row items-center">
-            <View
-              className="mr-2 h-[3px] w-5 rounded-full"
-              style={{ backgroundColor: COLORS.gold }}
-            />
+        <View
+          pointerEvents="none"
+          className="absolute -right-5 top-28 h-28 w-28 rounded-full"
+          style={{
+            borderWidth: 1,
+            borderColor: "rgba(255,255,255,0.06)",
+          }}
+        />
 
-            <Text
-              className="text-[9px] font-bold tracking-[1.4px]"
-              style={{ color: COLORS.secondary }}
-            >
-              YOUR PERSONAL HEALTH SPACE
-            </Text>
+        <View className="p-4">
+          {/* HEADER */}
+          <View className="mb-5 flex-row flex-wrap items-center justify-between gap-y-3">
+            <View className="flex-row items-center">
+              <View
+                className="mr-2 h-[3px] w-5 rounded-full"
+                style={{ backgroundColor: COLORS.gold }}
+              />
+
+              <Text
+                className="text-[9px] font-extrabold tracking-[1.3px]"
+                style={{ color: COLORS.secondary }}
+              >
+                YOUR PERSONAL HEALTH SPACE
+              </Text>
+            </View>
 
             <View
-              className="ml-auto flex-row items-center rounded-full px-2.5 py-1"
+              className="flex-row items-center rounded-full px-2.5 py-1.5"
               style={{
                 backgroundColor: COLORS.chip,
                 borderWidth: 1,
@@ -92,12 +121,12 @@ export default function HealthProfileCTA() {
             >
               <Ionicons
                 name="heart-circle-outline"
-                size={12}
+                size={13}
                 color={COLORS.gold}
               />
 
               <Text
-                className="ml-1 text-[8px] font-bold"
+                className="ml-1.5 text-[8px] font-extrabold tracking-wide"
                 style={{ color: COLORS.white }}
               >
                 HEALTH & WELLNESS
@@ -109,18 +138,24 @@ export default function HealthProfileCTA() {
           <View className="flex-row items-center">
             {/* ICON */}
             <View
-              className="h-[58px] w-[58px] items-center justify-center rounded-[19px]"
+              className="shrink-0 items-center justify-center rounded-[20px]"
               style={{
-                backgroundColor: "rgba(255,255,255,0.16)",
+                width: iconSize,
+                height: iconSize,
+                backgroundColor: "rgba(255,255,255,0.14)",
                 borderWidth: 1,
                 borderColor: COLORS.chipBorder,
               }}
             >
-              <Ionicons name="heart-outline" size={29} color={COLORS.white} />
+              <Ionicons
+                name="heart-outline"
+                size={isCompact ? 26 : isTablet ? 34 : 30}
+                color={COLORS.white}
+              />
 
-              {/* GOLD CHECK */}
+              {/* CHECK BADGE */}
               <View
-                className="absolute bottom-[-4px] right-[-4px] h-[19px] w-[19px] items-center justify-center rounded-full"
+                className="absolute -bottom-1 -right-1 h-5 w-5 items-center justify-center rounded-full"
                 style={{
                   backgroundColor: COLORS.gold,
                   borderWidth: 2,
@@ -132,18 +167,25 @@ export default function HealthProfileCTA() {
             </View>
 
             {/* TEXT */}
-            <View className="ml-3.5 flex-1 pr-1">
+            <View className="ml-3.5 flex-1">
               <Text
-                className="font-serif text-[18px] font-bold leading-[24px]"
-                style={{ color: COLORS.white }}
+                className="font-serif font-bold"
+                style={{
+                  color: COLORS.white,
+                  fontSize: headingSize,
+                  lineHeight: headingSize + 6,
+                }}
               >
                 Your health, all in one place.
               </Text>
 
               <Text
-                numberOfLines={3}
-                className="mt-1.5 text-[10px] leading-[16px]"
-                style={{ color: COLORS.secondary }}
+                className="mt-1.5 font-medium"
+                style={{
+                  color: COLORS.secondary,
+                  fontSize: descriptionSize,
+                  lineHeight: descriptionSize + 6,
+                }}
               >
                 Keep your health information, lifestyle and wellbeing details
                 together in one personal profile.
@@ -151,35 +193,22 @@ export default function HealthProfileCTA() {
             </View>
           </View>
 
-          {/* PROFILE CATEGORIES */}
-          <View className="mt-4 flex-row flex-wrap items-center">
-            {[
-              {
-                icon: "person-outline" as const,
-                label: "Personal details",
-              },
-              {
-                icon: "fitness-outline" as const,
-                label: "Health",
-              },
-              {
-                icon: "leaf-outline" as const,
-                label: "Lifestyle",
-              },
-            ].map((item) => (
+          {/* CATEGORY CHIPS */}
+          <View className="mt-5 flex-row flex-wrap">
+            {CATEGORIES.map((item) => (
               <View
                 key={item.label}
-                className="mb-1.5 mr-2 flex-row items-center rounded-full px-2.5 py-1.5"
+                className="mb-2 mr-2 flex-row items-center rounded-full px-3 py-2"
                 style={{
                   backgroundColor: COLORS.chip,
                   borderWidth: 1,
                   borderColor: COLORS.chipBorder,
                 }}
               >
-                <Ionicons name={item.icon} size={11} color={COLORS.gold} />
+                <Ionicons name={item.icon} size={12} color={COLORS.gold} />
 
                 <Text
-                  className="ml-1.5 text-[9px] font-semibold"
+                  className="ml-1.5 text-[9px] font-bold"
                   style={{ color: COLORS.white }}
                 >
                   {item.label}
@@ -190,70 +219,67 @@ export default function HealthProfileCTA() {
 
           {/* DIVIDER */}
           <View
-            className="my-3.5 h-px"
+            className="my-2 h-px"
             style={{ backgroundColor: COLORS.divider }}
           />
 
           {/* CTA BUTTON */}
           <View
-            className="flex-row items-center justify-between rounded-[15px] px-3.5 py-3.5"
+            className="flex-row items-center rounded-[17px] px-3.5 py-3.5"
             style={{
               backgroundColor: COLORS.dark,
               borderWidth: 1,
-              borderColor: "rgba(255,255,255,0.13)",
+              borderColor: "rgba(255,255,255,0.14)",
             }}
           >
-            <View className="flex-1 flex-row items-center">
-              <View
-                className="h-8 w-8 items-center justify-center rounded-full"
-                style={{
-                  backgroundColor: "rgba(255,255,255,0.14)",
-                }}
-              >
-                <Ionicons
-                  name="medical-outline"
-                  size={15}
-                  color={COLORS.gold}
-                />
-              </View>
-
-              <View className="ml-2.5 flex-1">
-                <Text
-                  className="text-[11px] font-bold"
-                  style={{ color: COLORS.white }}
-                >
-                  Explore Your Health Profile
-                </Text>
-
-                <Text
-                  className="mt-0.5 text-[8px]"
-                  style={{ color: COLORS.muted }}
-                >
-                  Review your personal health information
-                </Text>
-              </View>
-            </View>
-
+            {/* BUTTON ICON */}
             <View
-              className="ml-2 h-8 w-8 items-center justify-center rounded-full"
+              className="h-9 w-9 shrink-0 items-center justify-center rounded-full"
               style={{
-                backgroundColor: "rgba(255,255,255,0.16)",
+                backgroundColor: "rgba(255,255,255,0.13)",
               }}
             >
-              <Ionicons name="arrow-forward" size={16} color={COLORS.white} />
+              <Ionicons name="medical-outline" size={17} color={COLORS.gold} />
+            </View>
+
+            {/* BUTTON TEXT */}
+            <View className="ml-3 flex-1">
+              <Text
+                className="text-[11px] font-extrabold"
+                style={{ color: COLORS.white }}
+              >
+                Explore Your Health Profile
+              </Text>
+
+              <Text
+                className="mt-1 text-[9px] font-medium"
+                style={{ color: COLORS.muted }}
+              >
+                Review your personal health information
+              </Text>
+            </View>
+
+            {/* ARROW */}
+            <View
+              className="ml-2 h-9 w-9 shrink-0 items-center justify-center rounded-full"
+              style={{
+                backgroundColor: "rgba(255,255,255,0.15)",
+              }}
+            >
+              <Ionicons name="arrow-forward" size={17} color={COLORS.white} />
             </View>
           </View>
 
           {/* FOOTER */}
-          <View className="mt-3 flex-row items-center justify-center">
+          <View className="mt-4 flex-row flex-wrap items-center justify-center">
             <Ionicons
               name="shield-checkmark-outline"
-              size={11}
+              size={12}
               color={COLORS.gold}
             />
 
             <Text
-              className="ml-1.5 text-[8px] font-medium"
+              className="ml-1.5 text-center text-[8px] font-semibold"
               style={{ color: COLORS.secondary }}
             >
               Your personal wellbeing, thoughtfully organised

@@ -36,6 +36,7 @@ import { useDrawer } from "@/components/navigation/DrawerContext";
 import AnnouncementsPreview from "@/components/home/AnnouncementsPreview";
 import HealthWellnessTipsCTA from "@/components/healthWellness/HealthWellnessTipsCTA";
 import DashboardProgress from "@/components/home/DashboardProgress";
+import HeroDailyStart from "@/components/home/HeroDailyStart";
 
 /* ==========================================================================
    COLORS
@@ -63,9 +64,6 @@ const COLORS = {
 /* ==========================================================================
    IMAGES
 ========================================================================== */
-
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=90";
 
 const WISDOM_IMAGE =
   "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=88";
@@ -266,71 +264,6 @@ function HomeHeader({
           </Text>
         </TouchableOpacity>
       </View>
-    </View>
-  );
-}
-
-/* ==========================================================================
-   HERO
-========================================================================== */
-
-function HeroSection() {
-  return (
-    <View className="mt-4 overflow-hidden rounded-[4px] bg-white">
-      <Image
-        source={{ uri: HERO_IMAGE }}
-        resizeMode="cover"
-        className="h-[205px] w-full"
-      />
-
-      <View className="absolute inset-x-0 bottom-0 h-[75px] bg-black/10" />
-    </View>
-  );
-}
-
-/* ==========================================================================
-   DAILY THOUGHT
-========================================================================== */
-
-function DailyThought() {
-  return (
-    <View className="items-center bg-white px-5 pb-3 pt-1">
-      <View className="-mt-6 h-10 w-10 items-center justify-center rounded-full border-[3px] border-white bg-[#F5FAF7]">
-        <Text className="font-serif text-[27px] leading-7 text-[#28A5AC]">
-          “
-        </Text>
-      </View>
-
-      <Text className="mt-3 text-center font-serif text-[13px] leading-[20px] text-[#303830]">
-        You cannot be receptive when you are too full of yourself. The less you
-        are, the more you receive.
-      </Text>
-
-      <Text className="mt-1 text-center text-[9px] text-[#999B94]">
-        Begin your day with a little space.
-      </Text>
-    </View>
-  );
-}
-
-/* ==========================================================================
-   START DAY
-========================================================================== */
-
-function StartDayButton() {
-  return (
-    <View className="bg-white px-3 pb-3 pt-2">
-      <TouchableOpacity
-        activeOpacity={0.85}
-        onPress={() => router.push("/(main)/yoga")}
-        className="h-[42px] flex-row items-center justify-center rounded-[5px] border border-[#29A5AC]"
-      >
-        <Ionicons name="play-outline" size={13} color={COLORS.turquoise} />
-
-        <Text className="ml-1.5 text-[10px] font-semibold text-[#249DA4]">
-          Start Your Day
-        </Text>
-      </TouchableOpacity>
     </View>
   );
 }
@@ -1135,20 +1068,8 @@ export default function HomeScreen() {
           unreadCount={unreadNotificationCount}
         />
 
-        {/* ================================================================
-            HERO
-        ================================================================ */}
-        <HeroSection />
-
-        {/* ================================================================
-            DAILY THOUGHT
-        ================================================================ */}
-        <DailyThought />
-
-        {/* ================================================================
-            START YOUR DAY
-        ================================================================ */}
-        <StartDayButton />
+        {/* HERO + DAILY THOUGHT + START YOUR DAY */}
+        <HeroDailyStart />
 
         {/* ================================================================
             DAILY PROGRESS
@@ -1157,6 +1078,7 @@ export default function HomeScreen() {
         {/* Health Profile CTA */}
         <HealthProfileCTA />
 
+        {/* Daily Wellness - Progress CTA */}
         <ProgressCTA />
 
         {/* ================================================================

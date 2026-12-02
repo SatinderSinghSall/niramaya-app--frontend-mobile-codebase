@@ -40,7 +40,7 @@ export default function ProgressCTA({
           : "Start your daily wellness check-in"
       }
       accessibilityHint="Opens your daily wellness progress"
-      className="mt-4 overflow-hidden rounded-[24px] border"
+      className="mt-4 w-full overflow-hidden rounded-[25px] border"
       style={{
         backgroundColor: COLORS.surface,
         borderColor: COLORS.border,
@@ -63,33 +63,40 @@ export default function ProgressCTA({
         />
       </View>
 
-      <View className="p-[17px]">
+      <View className="p-4">
         {/* EYEBROW LABEL */}
-        <View className="mb-3 flex-row items-center">
-          <View
-            className="mr-2 h-[3px] w-5 rounded-full"
-            style={{ backgroundColor: COLORS.accent }}
-          />
+        <View className="mb-4 flex-row flex-wrap items-center justify-between gap-y-2">
+          <View className="mr-2 flex-row items-center">
+            <View
+              className="mr-2 h-[3px] w-5 rounded-full"
+              style={{ backgroundColor: COLORS.accent }}
+            />
 
-          <Text
-            className="text-[9px] font-bold tracking-[1.5px]"
-            style={{ color: COLORS.green }}
-          >
-            DAILY WELLNESS CHECK-IN
-          </Text>
+            <Text
+              className="text-[9px] font-extrabold tracking-[1.3px]"
+              style={{ color: COLORS.green }}
+            >
+              DAILY WELLNESS CHECK-IN
+            </Text>
+          </View>
 
           {hasProgressToday && (
             <View
-              className="ml-auto flex-row items-center rounded-full px-2.5 py-1"
-              style={{ backgroundColor: COLORS.softGreen }}
+              className="flex-row items-center rounded-full px-2.5 py-1.5"
+              style={{
+                backgroundColor: COLORS.softGreen,
+                borderWidth: 1,
+                borderColor: "#DFEBDD",
+              }}
             >
               <Ionicons
                 name="checkmark-circle"
-                size={11}
+                size={12}
                 color={COLORS.green}
               />
+
               <Text
-                className="ml-1 text-[8px] font-bold tracking-[0.5px]"
+                className="ml-1.5 text-[8px] font-extrabold tracking-[0.4px]"
                 style={{ color: COLORS.green }}
               >
                 COMPLETED TODAY
@@ -102,7 +109,7 @@ export default function ProgressCTA({
         <View className="flex-row items-center">
           {/* WELLNESS ICON */}
           <View
-            className="h-[54px] w-[54px] items-center justify-center rounded-[18px]"
+            className="h-[54px] w-[54px] shrink-0 items-center justify-center rounded-[19px]"
             style={{
               backgroundColor: COLORS.softGreen,
               borderWidth: 1,
@@ -121,7 +128,7 @@ export default function ProgressCTA({
 
             {hasProgressToday && (
               <View
-                className="absolute bottom-[-3px] right-[-3px] h-[14px] w-[14px] items-center justify-center rounded-full"
+                className="absolute bottom-[-3px] right-[-3px] h-[15px] w-[15px] items-center justify-center rounded-full"
                 style={{
                   backgroundColor: COLORS.green,
                   borderWidth: 2,
@@ -134,11 +141,13 @@ export default function ProgressCTA({
           </View>
 
           {/* TEXT CONTENT */}
-          <View className="ml-3.5 flex-1 pr-2">
+          <View className="ml-3.5 mr-2 flex-1">
             <Text
-              numberOfLines={2}
               className="font-serif text-[15px] font-bold tracking-[-0.3px]"
-              style={{ color: COLORS.text }}
+              style={{
+                color: COLORS.text,
+                lineHeight: 21,
+              }}
             >
               {hasProgressToday
                 ? "Your wellbeing today"
@@ -146,8 +155,7 @@ export default function ProgressCTA({
             </Text>
 
             <Text
-              numberOfLines={2}
-              className="mt-1 text-[10px] leading-[16px]"
+              className="mt-1.5 text-[10px] font-medium leading-[16px]"
               style={{ color: COLORS.secondary }}
             >
               {hasProgressToday
@@ -158,7 +166,7 @@ export default function ProgressCTA({
 
           {/* ARROW */}
           <View
-            className="h-10 w-10 items-center justify-center rounded-full"
+            className="h-10 w-10 shrink-0 items-center justify-center rounded-full"
             style={{ backgroundColor: COLORS.green }}
           >
             <Ionicons name="arrow-forward" size={17} color={COLORS.white} />
@@ -167,36 +175,44 @@ export default function ProgressCTA({
 
         {/* DIVIDER */}
         <View
-          className="my-4 h-px"
+          className="my-4 h-px w-full"
           style={{ backgroundColor: COLORS.divider }}
         />
 
-        {/* BOTTOM MESSAGE */}
-        <View className="flex-row items-center">
+        {/* BOTTOM MESSAGE AND ACTION */}
+        <View className="flex-row flex-wrap items-center">
+          {/* MESSAGE ICON */}
           <View
-            className="h-7 w-7 items-center justify-center rounded-full"
+            className="h-8 w-8 shrink-0 items-center justify-center rounded-full"
             style={{ backgroundColor: "#F1F5F1" }}
           >
             <Ionicons
               name={hasProgressToday ? "calendar-outline" : "time-outline"}
-              size={13}
+              size={14}
               color={COLORS.turquoise}
             />
           </View>
 
+          {/* BOTTOM MESSAGE */}
           <Text
-            numberOfLines={2}
-            className="ml-2 flex-1 text-[9px] leading-[14px]"
-            style={{ color: COLORS.secondary }}
+            className="ml-2 mr-2 flex-1 text-[9px] font-medium leading-[15px]"
+            style={{
+              color: COLORS.secondary,
+              minWidth: 100,
+            }}
           >
             {hasProgressToday
               ? "Your daily check-in is ready to review"
               : "A mindful moment today can make a difference"}
           </Text>
 
-          <View className="ml-2 flex-row items-center">
+          {/* ACTION */}
+          <View
+            className="ml-auto mt-1 flex-row items-center rounded-full px-2.5 py-2"
+            style={{ backgroundColor: COLORS.softGreen }}
+          >
             <Text
-              className="mr-1 text-[9px] font-semibold"
+              className="mr-1 text-[9px] font-extrabold"
               style={{ color: COLORS.green }}
             >
               {hasProgressToday ? "Review" : "Check in"}
